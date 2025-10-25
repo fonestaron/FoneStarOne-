@@ -1,0 +1,3006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FoneStarOne - Chegou — Seu Novo Celular 100% Virtual</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body, html {
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Segoe UI', sans-serif;
+    background: #0a0a14; 
+    color: #fff;
+    background: radial-gradient(circle at 20% 30%, rgba(138, 43, 225, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(65, 105, 225, 0.1) 0%, transparent 40%),
+                linear-gradient(135deg, #0a0a14, #0c0c1a);
+    overflow-x: hidden;
+    height: 100%;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(45deg, #8a2be2, #4169e1); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(45deg, #9932cc, #4682b4); }
+
+  header {
+    text-align: center; 
+    padding: 20px; 
+    background: rgba(15, 15, 30, 0.8);
+    font-size: 24px; 
+    font-weight: bold; 
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+    position: relative;
+    overflow: hidden; 
+    cursor: default; 
+    user-select: none;
+  }
+
+  #header-text {
+      background-image: linear-gradient(90deg, #ff8c00 0%, #1e90ff 50%, #00ff7f 100%);
+      -webkit-background-clip: text; 
+      background-clip: text; 
+      color: transparent;
+      display: inline-block; 
+      font-size: 28px; 
+      padding: 0 5px;
+      letter-spacing: 1px; 
+      transition: all 0.3s ease;
+      cursor: pointer; 
+  }
+  
+  @media (max-width: 600px) {
+      header { font-size: 18px; padding: 15px 10px; }
+      #header-text { font-size: 24px; }
+  }
+
+  header::before {
+    content: ''; 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.2), transparent);
+    animation: headerGlow 3s infinite alternate;
+  }
+
+  @keyframes headerGlow {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.7; }
+  }
+
+  /* --- Seção de Informações --- */
+  .info-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: #eee;
+    line-height: 1.6;
+  }
+  .info-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #8a2be2;
+    font-size: 28px;
+  }
+  .info-section ul {
+    padding-left: 20px;
+    margin-top: 10px;
+  }
+  .info-section li {
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+  .info-section strong {
+    color: #ff8c00;
+  }
+
+  /* --- Container da Loja / Cards --- */
+  .store-container {
+    display: flex; 
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px; 
+    padding: 30px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: rgba(25, 25, 45, 0.85);
+    border-radius: 20px;
+    padding: 20px;
+    width: 280px; 
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden; 
+  }
+
+  @media (max-width: 768px) {
+    .store-container { gap: 20px; padding: 30px 10px; }
+    .product-card { width: 280px; max-width: 90%; }
+  }
+
+  .product-card:hover { 
+    transform: translateY(-10px); 
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+  }
+
+  /* === ESTILOS DE BRILHO DOS CARDS === */
+  .zenith-card { 
+    background: linear-gradient(145deg, #1a152a, #251a3a); 
+    box-shadow: 0 15px 35px rgba(218, 165, 32, 0.3), 0 0 30px rgba(255, 140, 0, 0.2); 
+    border: 1px solid rgba(255, 165, 0, 0.3); 
+  }
+  .zenith-card::before { 
+    content: ''; 
+    position: absolute; 
+    top: -2px; 
+    left: -2px; 
+    right: -2px; 
+    bottom: -2px; 
+    background: linear-gradient(45deg, #ff8c00, #daa520, #ff4500, #ff8c00); 
+    z-index: -1; 
+    border-radius: 22px; 
+    opacity: 0; 
+    transition: opacity 0.4s ease; 
+    filter: blur(5px); 
+  }
+  .zenith-card:hover::before { opacity: 0.7; }
+
+  .apex-card { 
+    background: linear-gradient(145deg, #151a2a, #1a253a); 
+    box-shadow: 0 15px 35px rgba(30, 144, 255, 0.3), 0 0 30px rgba(0, 191, 255, 0.2); 
+    border: 1px solid rgba(0, 191, 255, 0.3); 
+  }
+  .apex-card::before { 
+    content: ''; 
+    position: absolute; 
+    top: -2px; 
+    left: -2px; 
+    right: -2px; 
+    bottom: -2px; 
+    background: linear-gradient(45deg, #1e90ff, #00bfff, #87cefa, #1e90ff); 
+    z-index: -1; 
+    border-radius: 22px; 
+    opacity: 0; 
+    transition: opacity 0.4s ease; 
+    filter: blur(5px); 
+  }
+  .apex-card:hover::before { opacity: 0.7; }
+
+  .corporate-card { 
+    background: linear-gradient(145deg, #0d1b0d, #1a2e1a); 
+    box-shadow: 0 15px 35px rgba(0, 255, 127, 0.3), 0 0 30px rgba(50, 205, 50, 0.2); 
+    border: 1px solid rgba(0, 255, 127, 0.3); 
+  }
+  .corporate-card::before { 
+    content: ''; 
+    position: absolute; 
+    top: -2px; 
+    left: -2px; 
+    right: -2px; 
+    bottom: -2px; 
+    background: linear-gradient(45deg, #00ff7f, #32cd32, #00fa9a, #00ff7f); 
+    z-index: -1; 
+    border-radius: 22px; 
+    opacity: 0; 
+    transition: opacity 0.4s ease; 
+    filter: blur(5px); 
+  }
+  .corporate-card:hover::before { opacity: 0.7; }
+
+  .product-card img {
+    width: 160px; 
+    height: 320px; 
+    object-fit: cover; 
+    border-radius: 15px;
+    margin-bottom: 15px; 
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.1);
+  }
+
+  .product-card:hover img { transform: scale(1.05); }
+
+  /* Títulos com cores correspondentes */
+  .product-card h3 {
+    margin: 12px 0 8px; 
+    font-size: 22px;
+    background: linear-gradient(45deg, #ff8c00, #daa520);
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    color: transparent;
+    font-weight: bold;
+  }
+  .apex-card h3 {
+    background: linear-gradient(45deg, #1e90ff, #00bfff);
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    color: transparent;
+  }
+  .corporate-card h3 {
+    background: linear-gradient(45deg, #00ff7f, #32cd32);
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    color: transparent;
+  }
+  
+  .product-card p { 
+    margin: 8px 0; 
+    font-size: 14px; 
+    color: #ccc; 
+  }
+  .product-card .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    margin: 10px 0;
+  }
+
+  /* === ESTILOS DOS BOTÕES VISUALIZAR === */
+  .buy-btn {
+    min-height: 44px; 
+    padding: 12px 25px; 
+    border: none; 
+    border-radius: 12px;
+    cursor: pointer; 
+    margin-top: 15px; 
+    font-weight: bold; 
+    width: 100%; 
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: linear-gradient(45deg, #ff8c00, #daa520); 
+    color: #000;
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .apex-card .buy-btn {
+    background: linear-gradient(45deg, #1e90ff, #00bfff); 
+    color: white;
+    box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4);
+  }
+
+  .corporate-card .buy-btn {
+    background: linear-gradient(45deg, #00ff7f, #32cd32); 
+    color: #000;
+    box-shadow: 0 5px 15px rgba(0, 255, 127, 0.4);
+  }
+
+  .buy-btn:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.6);
+    filter: brightness(1.1);
+  }
+  .apex-card .buy-btn:hover { 
+    box-shadow: 0 8px 25px rgba(30, 144, 255, 0.6); 
+  }
+  .corporate-card .buy-btn:hover { 
+    box-shadow: 0 8px 25px rgba(0, 255, 127, 0.6); 
+  }
+
+  .buy-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* --- Rodapé --- */
+  footer {
+    text-align: center; 
+    padding: 20px; 
+    background: rgba(15, 15, 30, 0.8);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    margin-top: 40px;
+  }
+
+  #footer-text {
+      background-image: linear-gradient(90deg, #1e90ff 0%, #ff8c00 50%, #00ff7f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent; 
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      display: inline-block;
+  }
+
+  /* --- Modais/Overlays --- */
+  .modal-overlay { 
+    display: none; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9); 
+    z-index: 2000;
+    justify-content: center; 
+    align-items: center; 
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  #admin-panel {
+      z-index: 3000;
+      flex-direction: column;
+  }
+
+  #admin-content {
+      background: rgba(30, 30, 50, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      max-width: 90%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+      backdrop-filter: blur(10px);
+  }
+
+  #admin-content h2 {
+      color: #00ff7f;
+      margin-bottom: 20px;
+      text-shadow: 0 0 5px rgba(0, 255, 127, 0.3);
+  }
+
+  #admin-content input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #444;
+      border-radius: 5px;
+      background: #0a0a14;
+      color: #fff;
+      font-size: 16px;
+  }
+
+  #admin-content button {
+      width: 90%;
+      padding: 12px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 5px;
+      background: linear-gradient(45deg, #1e90ff, #8a2be2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+  }
+
+  #admin-content button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+  }
+
+  /* --- Celular Virtual --- */
+  #phone { 
+    width: 375px; 
+    height: 700px; 
+    max-width: 90vw; 
+    max-height: 90vh; 
+    background: #10101a; 
+    border-radius: 40px; 
+    border: 8px solid #333;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 0 1px #555;
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden; 
+    position: relative;
+    transition: all 0.5s ease;
+    animation: slideUp 0.5s ease;
+  }
+
+  @keyframes slideUp {
+    from { 
+      transform: translateY(50px);
+      opacity: 0;
+    }
+    to { 
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  .zenith-phone { 
+    border-color: #ff8c00; 
+    box-shadow: 0 20px 50px rgba(255, 140, 0, 0.3); 
+  }
+  .apex-phone { 
+    border-color: #1e90ff; 
+    box-shadow: 0 20px 50px rgba(30, 144, 255, 0.3); 
+  }
+  .corporate-phone { 
+    border-color: #00ff7f; 
+    box-shadow: 0 20px 50px rgba(0, 255, 127, 0.3); 
+  }
+
+  #status-bar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 20px 5px 20px; 
+    font-size: 14px; 
+    color: #eee; 
+    background: #0d0d1a; 
+    border-bottom: 1px solid #222;
+  }
+  
+  #id-display-block { 
+    padding: 15px 20px 5px; 
+    text-align: center; 
+    background: #0d0d1a; 
+    border-bottom: 1px solid #222; 
+  }
+  
+  #id-display-block #main-user-id { 
+    visibility: visible; 
+    display: block; 
+    font-size: 20px; 
+    font-weight: bold; 
+    background-image: linear-gradient(90deg, #ff8c00, #4169e1); 
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    color: transparent; 
+    text-shadow: 0 0 5px rgba(255, 140, 0, 0.5); 
+  }
+
+  #app-grid {
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 90px; 
+    gap: 10px;
+    padding: 15px 10px 10px 10px; 
+    flex: 1; 
+    overflow-y: auto;
+    -ms-overflow-style: none; 
+    scrollbar-width: none;
+    position: relative; 
+    background: #10101a; 
+  }
+
+  #app-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app {
+    background: rgba(255, 255, 255, 0.05); 
+    color: #fff;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    border-radius: 12px; 
+    cursor: pointer; 
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 5px;
+    role: button;
+  }
+
+  .app:hover { 
+    background: rgba(255, 255, 255, 0.15); 
+    transform: scale(1.05); 
+  }
+
+  .app:active {
+    transform: scale(0.95);
+  }
+
+  .app-icon { 
+    font-size: 30px; 
+    margin-bottom: 5px; 
+    color: #e0e0e0; 
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5); 
+  }
+  
+  .app[data-app="messages"] .app-icon { background: linear-gradient(45deg, #1e90ff, #58ccff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="call"] .app-icon { background: linear-gradient(45deg, #4169e1, #87cefa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="directory"] .app-icon { background: linear-gradient(45deg, #9370db, #c8a2c8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="videocall-pro"] .app-icon { background: linear-gradient(45deg, #4169e1, #87cefa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="meeting-corp"] .app-icon { background: linear-gradient(45deg, #008080, #20b2aa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="capture"] .app-icon { background: linear-gradient(45deg, #ff8c00, #daa520); -webkit-background-clip: text; background-clip: text; color: transparent; } 
+  .app[data-app="storage"] .app-icon { background: linear-gradient(45deg, #32cd32, #00ff7f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="web-access"] .app-icon { background: linear-gradient(45deg, #ff6961, #ff9994); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="radio"] .app-icon { background: linear-gradient(45deg, #c71585, #ff69b4); -webkit-background-clip: text; background-clip: text; color: transparent; } 
+  .app[data-app="tv-access"] .app-icon { background: linear-gradient(45deg, #4b0082, #9932cc); -webkit-background-clip: text; background-clip: text; color: transparent; } 
+  .app[data-app="reports"] .app-icon { background: linear-gradient(45deg, #4682b4, #b0c4de); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="fso-store"] .app-icon { background: linear-gradient(45deg, #b19cd9, #e6e6fa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="config"] .app-icon { color: #808080; }
+  .app[data-app="support-ai"] .app-icon { background: linear-gradient(45deg, #9932cc, #b081e7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="libras"] .app-icon { background: linear-gradient(45deg, #ffa500, #ffd700); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .app[data-app="social"] .app-icon { background: linear-gradient(45deg, #1e90ff, #8a2be2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .app-name { 
+      font-size: 11px; 
+      text-align: center; 
+      line-height: 1.2; 
+      color: #ccc;
+      margin-top: 3px;
+      font-weight: 500;
+  }
+  
+  .modal {
+    display: none; 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: #1a1a2e; 
+    z-index: 50; 
+    border-radius: 35px; 
+    overflow: hidden;
+    animation: slideIn 0.3s forwards; 
+    flex-direction: column;
+  }
+  
+  @keyframes slideIn {
+    from { 
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to { 
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* === ESTILOS PARA CONTATOS === */
+  .contact-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .contact-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .contact-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #1e90ff, #8a2be2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 12px;
+    color: white;
+    font-size: 16px;
+  }
+
+  .contact-info {
+    flex: 1;
+  }
+
+  .contact-name {
+    font-weight: bold;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .contact-id {
+    color: #1e90ff;
+    font-size: 12px;
+    font-family: monospace;
+  }
+
+  .contact-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s;
+  }
+
+  .action-btn:hover {
+    transform: scale(1.1);
+  }
+
+  .call-btn {
+    background: linear-gradient(45deg, #00ff7f, #32cd32);
+    color: black;
+  }
+
+  .msg-btn {
+    background: linear-gradient(45deg, #1e90ff, #00bfff);
+    color: white;
+  }
+
+  .video-btn {
+    background: linear-gradient(45deg, #8a2be2, #9932cc);
+    color: white;
+  }
+
+  .contacts-search {
+    padding: 10px;
+    background: #222;
+    border-bottom: 1px solid #333;
+  }
+
+  .contacts-search input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background: #333;
+    color: white;
+    font-size: 14px;
+  }
+
+  .add-contact-btn {
+    background: #1e90ff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 10px;
+    transition: all 0.3s;
+  }
+
+  .add-contact-btn:hover {
+    background: #007acc;
+    transform: scale(1.05);
+  }
+
+  /* === ESTILOS PARA O FORMULÁRIO DE CONTATO === */
+  .add-contact-form {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group label {
+    color: #ccc;
+    font-size: 14px;
+  }
+
+  .form-group input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #0a0a14;
+    color: white;
+    font-size: 16px;
+  }
+
+  .form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .form-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .save-btn {
+    background: linear-gradient(45deg, #00ff7f, #32cd32);
+    color: black;
+  }
+
+  .save-btn:hover {
+    background: linear-gradient(45deg, #00cc66, #28a428);
+  }
+
+  .cancel-btn {
+    background: #333;
+    color: white;
+  }
+
+  .cancel-btn:hover {
+    background: #444;
+  }
+
+  /* === ESTILOS PARA NAVEGAÇÃO ANÔNIMA === */
+  .browser-header {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #222;
+    border-bottom: 1px solid #333;
+  }
+
+  .browser-url-bar {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    background: #333;
+    color: white;
+    font-size: 14px;
+  }
+
+  .browser-go-btn {
+    background: #1e90ff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .browser-go-btn:hover {
+    background: #007acc;
+  }
+
+  .browser-content {
+    flex: 1;
+    background: white;
+    border: none;
+    width: 100%;
+  }
+
+  /* === CÂMERA TELA CHEIA === */
+  .fullscreen-camera {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 10000;
+    display: none;
+    flex-direction: column;
+  }
+
+  .camera-preview {
+    flex: 1;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 18px;
+    position: relative;
+  }
+
+  .camera-controls-bottom {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: rgba(0,0,0,0.8);
+  }
+
+  .camera-shutter {
+    width: 70px;
+    height: 70px;
+    background: #fff;
+    border: 5px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .camera-shutter:active {
+    transform: scale(0.9);
+    background: #ff4500;
+  }
+
+  .camera-close {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+    background: rgba(0,0,0,0.5);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-header {
+    padding: 15px; 
+    background: #222; 
+    color: #fff; 
+    font-weight: bold;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    border-bottom: 1px solid #333;
+  }
+  
+  .modal-header button {
+    background: none; 
+    border: none; 
+    color: white; 
+    font-size: 20px; 
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+  }
+  
+  .modal-header button:hover {
+    background: rgba(255,255,255,0.1);
+  }
+  
+  .modal-content { 
+    flex: 1; 
+    padding: 10px; 
+    overflow-y: auto; 
+  }
+  
+  .chat-window { 
+    flex: 1; 
+    overflow-y: auto; 
+    padding: 10px; 
+    display: flex; 
+    flex-direction: column; 
+  }
+  
+  .chat-bubble { 
+    padding: 8px 12px; 
+    border-radius: 15px; 
+    margin: 5px 0; 
+    max-width: 80%; 
+    animation: fadeIn 0.3s ease;
+  }
+  
+  .chat-sent { 
+    background: #075e54; 
+    color: white; 
+    align-self: flex-end; 
+    border-bottom-right-radius: 2px; 
+  }
+  
+  .chat-received { 
+    background: #262d31; 
+    color: white; 
+    align-self: flex-start; 
+    border-bottom-left-radius: 2px; 
+  }
+  
+  .chat-input-area { 
+    display: flex; 
+    padding: 10px; 
+    background: #222; 
+    gap: 10px;
+  }
+  
+  .chat-input-area input { 
+    flex: 1; 
+    padding: 10px; 
+    border-radius: 20px; 
+    border: none; 
+    background: #333; 
+    color: white; 
+  }
+  
+  .chat-input-area button { 
+    background: #1e90ff; 
+    color: white; 
+    border: none; 
+    border-radius: 50%; 
+    width: 40px; 
+    height: 40px; 
+    font-size: 20px; 
+    cursor: pointer; 
+    transition: all 0.3s;
+  }
+  
+  .chat-input-area button:hover {
+    background: #007acc;
+    transform: scale(1.1);
+  }
+
+  /* === ESTILOS DA REDE SOCIAL FSO CONNECT === */
+  .social-tabs {
+    display: flex;
+    background: #222;
+    border-bottom: 1px solid #333;
+  }
+
+  .social-tab {
+    flex: 1;
+    padding: 12px 8px;
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .social-tab.active {
+    color: #1e90ff;
+    border-bottom: 2px solid #1e90ff;
+    background: rgba(30, 144, 255, 0.1);
+  }
+
+  .social-tab-content {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .social-tab-content.active {
+    display: block;
+  }
+
+  /* Create Post */
+  .create-post {
+    padding: 15px;
+    background: #1a1a2e;
+    border-bottom: 1px solid #333;
+  }
+
+  .post-input-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .user-avatar-small {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff8c00, #1e90ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    font-size: 16px;
+  }
+
+  .post-input-container input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 25px;
+    border: 1px solid #444;
+    background: #0a0a14;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .post-actions {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .post-actions button {
+    background: none;
+    border: none;
+    color: #1e90ff;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.3s;
+  }
+
+  .post-actions button:hover {
+    background: rgba(30, 144, 255, 0.1);
+  }
+
+  /* Posts */
+  .posts-container {
+    padding: 10px;
+  }
+
+  .post {
+    background: #1a1a2e;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+  }
+
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .post-author-info {
+    flex: 1;
+  }
+
+  .post-author-name {
+    font-weight: bold;
+    color: white;
+  }
+
+  .post-time {
+    font-size: 11px;
+    color: #888;
+  }
+
+  .post-content {
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .post-image {
+    width: 100%;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+
+  .post-actions-bar {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+  }
+
+  .post-action {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s;
+  }
+
+  .post-action:hover {
+    color: #1e90ff;
+  }
+
+  /* Profile */
+  .profile-header {
+    position: relative;
+    margin-bottom: 60px;
+  }
+
+  .profile-cover {
+    height: 120px;
+    background: linear-gradient(135deg, #1e90ff, #8a2be2);
+  }
+
+  .profile-info {
+    position: absolute;
+    bottom: -40px;
+    left: 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+  }
+
+  .profile-avatar-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff8c00, #1e90ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    font-size: 24px;
+    border: 4px solid #1a1a2e;
+  }
+
+  .profile-details h3 {
+    margin-bottom: 5px;
+    color: white;
+  }
+
+  .profile-stats {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+  }
+
+  .profile-stats span {
+    font-size: 12px;
+    color: #888;
+  }
+
+  /* Messages */
+  .conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .conversation-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .conversation-info {
+    flex: 1;
+  }
+
+  .conversation-name {
+    font-weight: bold;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .last-message {
+    font-size: 12px;
+    color: #888;
+  }
+
+  .message-time {
+    font-size: 11px;
+    color: #888;
+  }
+
+  /* Discover */
+  .discover-section {
+    padding: 15px;
+    border-bottom: 1px solid #333;
+  }
+
+  .discover-section h4 {
+    margin-bottom: 12px;
+    color: white;
+    font-size: 14px;
+  }
+
+  .suggested-user, .group-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .user-info, .group-info {
+    flex: 1;
+  }
+
+  .user-name, .group-name {
+    font-weight: bold;
+    color: white;
+    margin-bottom: 2px;
+  }
+
+  .user-id, .group-members {
+    font-size: 11px;
+    color: #888;
+  }
+
+  .follow-btn, .join-btn {
+    background: #1e90ff;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .group-icon {
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    background: #333;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Post Editor */
+  .post-editor {
+    padding: 15px;
+  }
+
+  .post-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .privacy-selector select {
+    background: #0a0a14;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  #post-content {
+    width: 100%;
+    background: #0a0a14;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: white;
+    padding: 12px;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 15px;
+  }
+
+  .post-preview {
+    min-height: 100px;
+    border: 2px dashed #444;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 14px;
+  }
+
+  .post-actions-editor {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+  }
+
+  .post-actions-editor button {
+    background: rgba(30, 144, 255, 0.1);
+    border: 1px solid #1e90ff;
+    color: #1e90ff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .post-submit-btn {
+    width: 100%;
+    background: linear-gradient(45deg, #1e90ff, #8a2be2);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header id="main-header">
+    <span id="header-text" 
+          onmousedown="startAdminTimer()" 
+          onmouseup="resetAdminTimer()" 
+          ontouchstart="startAdminTimer()"
+          ontouchend="resetAdminTimer()">
+      FoneStarOne
+    </span> 
+    <br>
+    <span style="font-size: 14px; font-weight: normal; opacity: 0.8;">Chegou — Seu Novo Celular 100% Virtual — Tecnologia, Privacidade e Liberdade em um Só Toque</span>
+</header>
+
+<div class="store-container" id="store-container">
+  <div class="product-card zenith-card">
+    <img src="https://placehold.co/160x320/251a3a/ff8c00?text=Zenith" alt="FoneStarOne Zenith">
+    <h3>FoneStarOne Zenith</h3>
+    <p class="price">Preço: R$10</p>
+    <p>Plano Mensal: R$10</p>
+    <button class="buy-btn" onclick="openPhone('Zenith')">Visualizar</button>
+  </div>
+  
+  <div class="product-card apex-card">
+    <img src="https://placehold.co/160x320/1a253a/1e90ff?text=Apex" alt="FoneStarOne Apex">
+    <h3>FoneStarOne Apex</h3>
+    <p class="price">Preço: R$10</p>
+    <p>Plano Mensal: R$10</p>
+    <button class="buy-btn" onclick="openPhone('Apex')">Visualizar</button>
+  </div>
+
+  <div class="product-card corporate-card">
+    <img src="https://placehold.co/160x320/1a2e1a/00ff7f?text=Corporate" alt="FoneStarOne Corporate">
+    <h3>FoneStarOne Corporate</h3>
+    <p class="price">Preço: R$25</p>
+    <p>Plano Mensal: R$25</p>
+    <p>Reuniões até 10 pessoas</p>
+    <button class="buy-btn" onclick="openPhone('Corporate')">Visualizar</button>
+  </div>
+</div>
+
+<div class="info-section">
+  <h2>Como funciona o celular virtual FoneStarOne</h2>
+  <ul>
+    <li>Comunicação de ID para ID em tempo real: Chat, VoiceCall e VideoCall.</li>
+    <li><strong>16 Apps inclusos:</strong> FSO Messages, Voice Connect, Image Capture, Storage Cloud, FSO Web Access, ID Directory, FSO Marketplace, System Settings, VideoCall Pro, Meeting Corp, Global Reports, FSO Radio, Support AI, Libras Access, FSO TV Access, <strong>FSO Connect (Rede Social)</strong>.</li>
+    <li>Interface igual a um celular real, com barra de status, câmera frontal e apps interativos.</li>
+    <li>Cada cliente recebe seu ID exclusivo ao comprar.</li>
+    <li>Plano mensal de R$10 para manutenção e suporte do celular virtual.</li>
+    <li><strong>NOVO Corporate:</strong> Reuniões empresariais com até 10 participantes simultâneos.</li>
+    <li><strong>Recursos Corporativos:</strong> Salas de reunião, chat em grupo, gravação de chamadas.</li>
+    <li><strong>NOVO FSO Connect:</strong> Rede social integrada para conectar-se com outros usuários FoneStarOne.</li>
+  </ul>
+</div>
+
+<!-- MODAL DO CELULAR VIRTUAL -->
+<div class="modal-overlay" id="modal-cell">
+  <div id="phone">
+    
+    <div id="status-bar">
+      <div id="status-left"><span id="time">10:04</span></div>
+      <div id="status-right">
+        <span>📶</span> <span>🗼</span> <span>🔋100%</span> 
+        <span id="camera-indicator" style="cursor: pointer;" onclick="openCameraModal()">📷</span>
+      </div>
+    </div>
+    
+    <div id="id-display-block">
+        <p>Seu FoneStarOne ID: <span id="main-user-id">FSO000000</span></p>
+    </div>
+
+    <div id="app-grid">
+      <div class="app" data-app="messages"><div class="app-icon">💬</div><div class="app-name">FSO Messages</div></div>
+      <div class="app" data-app="call"><div class="app-icon">📞</div><div class="app-name">Voice Connect</div></div>
+      <div class="app" data-app="directory"><div class="app-icon">👥</div><div class="app-name">ID Directory</div></div>
+      <div class="app" data-app="videocall-pro"><div class="app-icon">📹</div><div class="app-name">VideoCall Pro</div></div>
+      
+      <div class="app" data-app="meeting-corp"><div class="app-icon">🏢</div><div class="app-name">Meeting Corp</div></div>
+      <div class="app" data-app="reports"><div class="app-icon">📰</div><div class="app-name">Global Reports</div></div>
+      <div class="app" data-app="support-ai"><div class="app-icon">💡</div><div class="app-name">Support AI</div></div>
+      <div class="app" data-app="fso-store"><div class="app-icon">🛒</div><div class="app-name">FSO Marketplace</div></div>
+
+      <div class="app" data-app="radio"><div class="app-icon">📻</div><div class="app-name">FSO Radio</div></div>
+      <div class="app" data-app="tv-access"><div class="app-icon">📺</div><div class="app-name">FSO TV Access</div></div>
+      <div class="app" data-app="web-access"><div class="app-icon">🔗</div><div class="app-name">FSO Web Access</div></div>
+      <div class="app" data-app="capture"><div class="app-icon">📷</div><div class="app-name">Image Capture</div></div>
+      
+      <div class="app" data-app="storage"><div class="app-icon">🗄️</div><div class="app-name">Storage Cloud</div></div>
+      <div class="app" data-app="social"><div class="app-icon">👥</div><div class="app-name">FSO Connect</div></div>
+      <div class="app" data-app="config"><div class="app-icon">⚙️</div><div class="app-name">System Settings</div></div>
+      <div class="app" data-app="libras"><div class="app-icon">🙌</div><div class="app-name">Libras Access</div></div>
+    </div>
+
+    <!-- Modal FSO Connect (Rede Social) -->
+    <div class="modal" id="modal-social">
+      <div class="modal-header">
+        <span>👥 FSO Connect</span>
+        <button onclick="closeInnerModal('modal-social')">✖</button>
+      </div>
+      
+      <div class="social-tabs">
+        <button class="social-tab active" onclick="switchSocialTab('feed')">📰 Feed</button>
+        <button class="social-tab" onclick="switchSocialTab('profile')">👤 Perfil</button>
+        <button class="social-tab" onclick="switchSocialTab('messages')">💬 Mensagens</button>
+        <button class="social-tab" onclick="switchSocialTab('discover')">🔍 Descobrir</button>
+      </div>
+
+      <div class="modal-content" style="padding: 0; display: flex; flex-direction: column; height: calc(100% - 80px);">
+        
+        <!-- TAB FEED -->
+        <div id="social-feed" class="social-tab-content active">
+          <div class="create-post">
+            <div class="post-input-container">
+              <div class="user-avatar-small" id="social-user-avatar">U</div>
+              <input type="text" id="post-text" placeholder="No que você está pensando?" onclick="openPostEditor()">
+            </div>
+            <div class="post-actions">
+              <button onclick="openPostEditor()">📷 Foto</button>
+              <button onclick="openPostEditor()">🎥 Vídeo</button>
+              <button onclick="openPostEditor()">😊 Sentimento</button>
+            </div>
+          </div>
+          
+          <div class="posts-container" id="posts-container">
+            <!-- Posts serão carregados aqui -->
+          </div>
+        </div>
+
+        <!-- TAB PERFIL -->
+        <div id="social-profile" class="social-tab-content">
+          <div class="profile-header">
+            <div class="profile-cover"></div>
+            <div class="profile-info">
+              <div class="profile-avatar-large" id="profile-user-avatar">U</div>
+              <div class="profile-details">
+                <h3 id="profile-user-name">Usuário FSO</h3>
+                <p>FoneStarOne User</p>
+                <div class="profile-stats">
+                  <span>10 seguidores</span>
+                  <span>8 seguindo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="profile-posts">
+            <h4>Suas Publicações</h4>
+            <div id="user-posts-container">
+              <!-- Posts do usuário -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB MENSAGENS -->
+        <div id="social-messages" class="social-tab-content">
+          <div class="messages-list">
+            <!-- Lista de conversas -->
+            <div class="conversation-item">
+              <div class="user-avatar-small">S</div>
+              <div class="conversation-info">
+                <div class="conversation-name">Suporte FSO</div>
+                <div class="last-message">Bem-vindo ao FSO Connect!</div>
+              </div>
+              <div class="message-time">Agora</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB DESCobRIR -->
+        <div id="social-discover" class="social-tab-content">
+          <div class="discover-section">
+            <h4>Pessoas que você pode conhecer</h4>
+            <div class="suggested-users">
+              <!-- Sugestões de amigos -->
+              <div class="suggested-user">
+                <div class="user-avatar-small">M</div>
+                <div class="user-info">
+                  <div class="user-name">Maria Silva</div>
+                  <div class="user-id">MARIA456</div>
+                </div>
+                <button class="follow-btn">Seguir</button>
+              </div>
+              <div class="suggested-user">
+                <div class="user-avatar-small">J</div>
+                <div class="user-info">
+                  <div class="user-name">João Santos</div>
+                  <div class="user-id">JOAO123</div>
+                </div>
+                <button class="follow-btn">Seguir</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="discover-section">
+            <h4>Grupos populares</h4>
+            <div class="suggested-groups">
+              <!-- Grupos sugeridos -->
+              <div class="group-item">
+                <div class="group-icon">📱</div>
+                <div class="group-info">
+                  <div class="group-name">Tecnologia FSO</div>
+                  <div class="group-members">1.2k membros</div>
+                </div>
+                <button class="join-btn">Entrar</button>
+              </div>
+              <div class="group-item">
+                <div class="group-icon">🎵</div>
+                <div class="group-info">
+                  <div class="group-name">Música & Entretenimento</div>
+                  <div class="group-members">856 membros</div>
+                </div>
+                <button class="join-btn">Entrar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Modal Criar Post -->
+    <div class="modal" id="modal-create-post">
+      <div class="modal-header">
+        <span>Criar Publicação</span>
+        <div>
+          <button onclick="closeInnerModal('modal-create-post')">✖</button>
+        </div>
+      </div>
+      
+      <div class="modal-content">
+        <div class="post-editor">
+          <div class="post-author">
+            <div class="user-avatar-small" id="post-user-avatar">U</div>
+            <div>
+              <strong id="post-user-name">Usuário FSO</strong>
+              <div class="privacy-selector">
+                <select id="post-privacy">
+                  <option value="public">🌍 Público</option>
+                  <option value="friends">👥 Amigos</option>
+                  <option value="private">🔒 Apenas eu</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <textarea id="post-content" placeholder="No que você está pensando?" rows="4"></textarea>
+          
+          <div class="post-preview" id="post-preview">
+            Nenhuma mídia selecionada
+          </div>
+          
+          <div class="post-actions-editor">
+            <button onclick="addPhotoToPost()">📷 Foto</button>
+            <button onclick="addVideoToPost()">🎥 Vídeo</button>
+            <button onclick="addFeelingToPost()">😊 Sentimento</button>
+            <button onclick="addLocationToPost()">📍 Localização</button>
+          </div>
+          
+          <button class="post-submit-btn" onclick="publishPost()">Publicar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal do Rádio Universal -->
+    <div class="modal" id="modal-radio">
+      <div class="modal-header">
+        <span>FSO Radio 📻 Personalizado</span>
+        <button onclick="closeInnerModal('modal-radio')">✖</button>
+      </div>
+      <div class="modal-content" style="padding: 20px; background: #0d0d1a; display: flex; flex-direction: column; align-items: center; gap: 18px;">
+
+        <div style="width: 100%; max-width: 320px;">
+          <label style="display: block; margin-bottom: 8px; color: #8a2be2; font-size: 14px; font-weight: bold;">
+            🔗 Cole a URL do stream de rádio (HTTPS)
+          </label>
+          <input type="url" id="radio-url-input" 
+                 placeholder="Ex: https://stream.exemplo.com/radio.mp3"
+                 style="width: 100%; padding: 12px; border-radius: 8px; background: #1a1a2e; color: white; border: 1px solid #555; font-size: 14px;">
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 15px; margin: 10px 0;">
+          <button id="radio-play-btn" 
+                  onclick="toggleRadio()" 
+                  disabled
+                  style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #ff8c00, #1e90ff); color: white; font-size: 24px; border: none; cursor: not-allowed; display: flex; align-items: center; justify-content: center; opacity: 0.6;">
+            ▶
+          </button>
+          <div style="text-align: left;">
+            <div id="radio-status" style="color: #ff4500; font-weight: bold; font-size: 14px;">Aguardando URL válida</div>
+            <div id="radio-url-display" style="color: #aaa; font-size: 11px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; margin-top: 3px;"></div>
+          </div>
+        </div>
+
+        <div style="width: 100%; max-width: 320px; display: flex; align-items: center; gap: 10px;">
+          <button id="radio-mute-btn" 
+                  onclick="toggleRadioMute()" 
+                  disabled
+                  style="background: #333; border: 1px solid #555; color: #888; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; cursor: not-allowed;">🔇</button>
+          <input type="range" id="radio-volume" min="0" max="1" step="0.01" value="0.85" 
+                 disabled
+                 style="flex: 1; accent-color: #1e90ff; opacity: 0.5;">
+        </div>
+
+        <button onclick="useExampleRadio()" style="width: 100%; max-width: 320px; padding: 6px; background: #222; color: #aaa; border: none; border-radius: 4px; font-size: 12px; margin-top: 8px;">
+          🎧 Exemplo: Jovem Pan FM (Brasil)
+        </button>
+
+        <div id="radio-favorites-list" style="width: 100%; max-width: 320px; margin-top: 15px;"></div>
+        <button onclick="saveRadioFavorite()" style="width: 100%; max-width: 320px; padding: 8px; background: #333; color: #8a2be2; border: none; border-radius: 6px; font-size: 13px; margin-top: 10px;">⭐ Salvar Estação nos Favoritos</button>
+
+        <div style="text-align: center; color: #888; font-size: 11px; margin-top: 10px;">
+          💡 Dica: Use streams em <strong>HTTPS</strong> com formato <strong>.mp3</strong> ou <strong>.aac</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de TV por IPTV -->
+    <div class="modal" id="modal-tv">
+      <div class="modal-header">
+        <span>FSO TV Access 📺 AO VIVO</span>
+        <button onclick="closeInnerModal('modal-tv')">✖</button>
+      </div>
+      <div class="modal-content" style="padding: 15px; background: #0d0d1a; display: flex; flex-direction: column; height: calc(100% - 40px);">
+        
+        <div style="display: flex; margin-bottom: 12px; border-bottom: 1px solid #333;">
+          <button id="tab-url" onclick="switchTvTab('url')" style="flex: 1; padding: 8px; background: #1e90ff; color: white; border: none; font-weight: bold;">URL Direta</button>
+          <button id="tab-playlist" onclick="switchTvTab('playlist')" style="flex: 1; padding: 8px; background: #333; color: #aaa; border: none;">Playlist M3U</button>
+        </div>
+
+        <div id="tv-url-tab" style="display: block; margin-bottom: 15px;">
+          <input type="url" id="tv-url-input" placeholder="Ex: https://canal.com/stream.m3u8" style="width: 100%; padding: 10px; border-radius: 6px; background: #1a1a2e; color: white; border: 1px solid #555; margin-bottom: 10px;">
+          <button onclick="playTvStream()" style="width: 100%; padding: 10px; background: linear-gradient(135deg, #ff8c00, #1e90ff); color: black; font-weight: bold; border: none; border-radius: 6px;">▶ Assistir Agora</button>
+        </div>
+
+        <div id="tv-playlist-tab" style="display: none; margin-bottom: 15px;">
+          <input type="url" id="tv-playlist-input" placeholder="Ex: https://sua-playlist.com/lista.m3u" style="width: 100%; padding: 10px; border-radius: 6px; background: #1a1a2e; color: white; border: 1px solid #555; margin-bottom: 10px;">
+          <button onclick="loadPlaylist()" style="width: 100%; padding: 10px; background: linear-gradient(135deg, #1e90ff, #8a2be2); color: white; font-weight: bold; border: none; border-radius: 6px;">Carregar Canais</button>
+          <div id="playlist-channels" style="margin-top: 10px; max-height: 120px; overflow-y: auto; display: none;"></div>
+        </div>
+
+        <div style="flex: 1; background: #000; border-radius: 8px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;">
+          <video id="tv-video" controls style="width: 100%; height: 100%; background: #000; display: none;"></video>
+          <div id="tv-placeholder" style="color: #aaa; text-align: center; padding: 20px;">
+            <div>📺 Insira uma URL de stream ou playlist</div>
+            <div style="font-size: 12px; margin-top: 8px; color: #555;">Suporte: HLS (.m3u8) ou streams diretos</div>
+          </div>
+          <button id="tv-fullscreen-btn" onclick="toggleTvFullscreen()" style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 14px; display: none;">⛶</button>
+        </div>
+
+        <button onclick="useExampleTv()" style="width: 100%; max-width: 320px; padding: 6px; background: #222; color: #aaa; border: none; border-radius: 4px; font-size: 12px; margin-top: 8px;">
+          📺 Exemplo: NASA TV (Internacional)
+        </button>
+
+        <div id="tv-favorites-list" style="width: 100%; max-width: 320px; margin-top: 15px;"></div>
+        <button onclick="saveTvFavorite()" style="width: 100%; max-width: 320px; padding: 8px; background: #333; color: #8a2be2; border: none; border-radius: 6px; font-size: 13px; margin-top: 10px;">⭐ Salvar Canal nos Favoritos</button>
+
+        <div id="tv-status" style="color: #ff4500; font-size: 13px; margin-top: 10px; min-height: 18px; text-align: center;"></div>
+      </div>
+    </div>
+
+    <!-- Modal de Contatos -->
+    <div class="modal" id="modal-contacts">
+      <div class="modal-header">
+        <span>👥 ID Directory</span>
+        <div>
+          <button class="add-contact-btn" onclick="showAddContactForm()">+ Adicionar</button>
+          <button onclick="closeInnerModal('modal-contacts')">✖</button>
+        </div>
+      </div>
+      
+      <div class="contacts-search">
+        <input type="text" id="contacts-search" placeholder="🔍 Buscar contatos por nome ou ID..." oninput="filterContacts()">
+      </div>
+
+      <div class="modal-content">
+        <div id="contacts-list" style="padding: 10px;">
+          <!-- Contatos serão carregados aqui -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Adicionar Contato -->
+    <div class="modal" id="modal-add-contact">
+      <div class="modal-header">
+        <span>👤 Adicionar Contato</span>
+        <button onclick="closeInnerModal('modal-add-contact')">✖</button>
+      </div>
+      
+      <div class="add-contact-form">
+        <div class="form-group">
+          <label>Nome do Contato</label>
+          <input type="text" id="contact-name" placeholder="Ex: João Silva">
+        </div>
+        
+        <div class="form-group">
+          <label>FoneStarOne ID</label>
+          <input type="text" id="contact-id" placeholder="Ex: FSO123456">
+        </div>
+        
+        <div class="form-buttons">
+          <button class="cancel-btn" onclick="closeInnerModal('modal-add-contact')">Cancelar</button>
+          <button class="save-btn" onclick="saveContact()">Salvar Contato</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal FSO Messages -->
+    <div class="modal" id="modal-messages">
+      <div class="modal-header">
+        <span>💬 FSO Messages</span>
+        <button onclick="closeInnerModal('modal-messages')">✖</button>
+      </div>
+      <div class="modal-content">
+        <div class="chat-window" id="chat-messages">
+          <div class="chat-received">Bem-vindo ao FSO Messages! Envie mensagens para seus contatos.</div>
+          <div class="chat-sent">Olá! Como posso enviar uma mensagem?</div>
+          <div class="chat-received">Vá para o ID Directory e selecione um contato para conversar!</div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Digite uma mensagem..." onkeydown="if(event.keyCode==13) simulateChat()">
+          <button onclick="simulateChat()">▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal FSO Web Access -->
+    <div class="modal" id="modal-web-access">
+      <div class="modal-header">
+        <span>🔗 FSO Web Access</span>
+        <button onclick="closeInnerModal('modal-web-access')">✖</button>
+      </div>
+      <div class="modal-content" style="display: flex; flex-direction: column; height: calc(100% - 40px); padding: 0;">
+        <div class="browser-header">
+          <input type="text" class="browser-url-bar" id="browser-url" placeholder="https://www.google.com" value="https://www.google.com">
+          <button class="browser-go-btn" onclick="loadBrowser()">Ir</button>
+        </div>
+        <iframe class="browser-content" id="browser-frame" src="https://www.google.com" style="flex: 1;"></iframe>
+        <div style="padding: 10px; background: #222; color: #00ff7f; font-size: 12px; text-align: center;">
+          🔒 Navegação Anônima Ativa - Sua privacidade está protegida
+        </div>
+      </div>
+    </div>
+
+    <!-- Câmera Tela Cheia VideoCall Pro -->
+    <div class="fullscreen-camera" id="fullscreen-camera">
+      <div class="camera-close" onclick="closeFullscreenCamera()">✕</div>
+      <div class="camera-preview">
+        <!-- Preview será preenchido dinamicamente -->
+      </div>
+      <div class="camera-controls-bottom">
+        <div class="control-button">🎤</div>
+        <div class="camera-shutter" onclick="takeVideoCallPhoto()"></div>
+        <div class="control-button" onclick="switchCamera()">🔄</div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-videocall-pro">
+      <div class="modal-header">
+        <span>VideoCall Pro</span>
+        <button onclick="closeInnerModal('modal-videocall-pro')">✖</button>
+      </div>
+      <div class="modal-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; color: white; gap: 20px;">
+        <div style="width: 120px; height: 120px; border-radius: 50%; background: #4169e1; display: flex; align-items: center; justify-content: center; font-size: 50px;">👤</div>
+        <p style="font-size: 18px; text-align: center;">Conectando a VideoCall...<br><small style="font-size: 14px; opacity: 0.7;">Seu ID: <span id="videocall-user-id"></span></small></p>
+        
+        <button onclick="openFullscreenCamera()" 
+                style="padding: 15px 30px; background: linear-gradient(45deg, #00ff7f, #32cd32); border: none; border-radius: 25px; color: black; font-weight: bold; font-size: 16px; cursor: pointer;">
+                📹 Abrir Câmera WhatsApp
+        </button>
+        
+        <button onclick="alert('Ligação encerrada. Tempo de chamada: 00:05.'); goToHome()" 
+                style="padding: 10px 25px; background: #ff4500; border: none; border-radius: 20px; color: white; margin-top: 10px; cursor: pointer;">
+                Encerrar Chamada
+        </button>
+      </div>
+    </div>
+    
+    <div class="modal" id="modal-meeting-corp">
+      <div class="modal-header">
+        <span>Meeting Corp</span>
+        <button onclick="closeInnerModal('modal-meeting-corp')">✖</button>
+      </div>
+      <div class="modal-content" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px;">
+        <p style="width: 100%; text-align: center; color: #00ff7f; font-weight: bold; margin-bottom: 15px;">Sala de Reunião Ativa (8 participantes)</p>
+        <div style="width: 45%; height: 100px; background: #32cd32; display: flex; justify-content: center; align-items: center; border-radius: 5px;">Você (ID: <span id="meeting-user-id"></span>)</div>
+        <div style="width: 45%; height: 100px; background: #1a2e1a; display: flex; justify-content: center; align-items: center; border-radius: 5px;">Participante 1</div>
+        <div style="width: 45%; height: 100px; background: #1a2e1a; display: flex; justify-content: center; align-items: center; border-radius: 5px;">Participante 2</div>
+        <div style="width: 45%; height: 100px; background: #1a2e1a; display: flex; justify-content: center; align-items: center; border-radius: 5px;">Participante 3</div>
+        <button style="width: 95%; padding: 10px; background: #ff8c00; border: none; color: white; margin-top: 15px; cursor: pointer;">Gravar Reunião 🔴</button>
+      </div>
+    </div>
+    
+    <div id="home-bar" onclick="closePhone()" style="height: 30px; display: flex; align-items: center; cursor: pointer;">
+        <div id="home-button" style="width: 40px; height: 5px; background: #fff; border-radius: 2.5px; margin: 0 auto;"></div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span id="footer-text">© 2025 FoneStarOne — Todos os direitos reservados | Versão Premium Global</span>
+</footer>
+
+<div class="modal-overlay" id="admin-panel">
+    <div id="admin-content">
+        <h2>Acesso Administrativo</h2>
+        <p style="color: #ccc; font-size: 14px;">Insira as credenciais para acessar o modo de simulação avançada.</p>
+        <input type="email" id="admin-email" placeholder="E-mail" value="FoneStarOne@FoneStarOne">
+        <input type="password" id="admin-password" placeholder="Senha" value="#Ccjj9842$">
+        <button onclick="checkAdminLogin()">Acessar Painel</button>
+        <p style="color: #888; font-size: 12px; margin-top: 20px;">Toque/clique em "FoneStarOne" no cabeçalho para sair.</p>
+    </div>
+</div>
+
+<script>
+// --- VARIÁVEIS E CONSTANTES GLOBAIS ---
+let currentPhoneModel = 'Zenith';
+let currentUserID = null;
+let adminPressTimer = null;
+const ADMIN_EMAIL = 'FoneStarOne@FoneStarOne';
+const ADMIN_PASSWORD = '#Ccjj9842$';
+
+// =============== SISTEMA DE CONTATOS ===============
+let contacts = JSON.parse(localStorage.getItem('fsoContacts')) || [];
+
+function initializeContacts() {
+  if (contacts.length === 0) {
+    // Adicionar alguns contatos de exemplo
+    contacts = [
+      {
+        id: '1',
+        name: 'Suporte FSO',
+        fsoId: 'FSO-SUPPORT'
+      },
+      {
+        id: '2', 
+        name: 'Maria Silva',
+        fsoId: 'MARIA456'
+      },
+      {
+        id: '3',
+        name: 'João Santos', 
+        fsoId: 'JOAO123'
+      }
+    ];
+    saveContacts();
+  }
+  loadContacts();
+}
+
+function saveContacts() {
+  localStorage.setItem('fsoContacts', JSON.stringify(contacts));
+}
+
+function loadContacts() {
+  const contactsList = document.getElementById('contacts-list');
+  if (!contactsList) return;
+  
+  contactsList.innerHTML = '';
+  
+  if (contacts.length === 0) {
+    contactsList.innerHTML = `
+      <div style="text-align: center; padding: 40px; color: #666;">
+        <div style="font-size: 48px; margin-bottom: 10px;">👥</div>
+        <div>Nenhum contato salvo</div>
+        <button onclick="showAddContactForm()" style="background: #1e90ff; color: white; border: none; padding: 10px 20px; border-radius: 8px; margin-top: 15px; cursor: pointer;">
+          Adicionar Primeiro Contato
+        </button>
+      </div>
+    `;
+    return;
+  }
+  
+  contacts.forEach(contact => {
+    const contactElement = document.createElement('div');
+    contactElement.className = 'contact-item';
+    contactElement.innerHTML = `
+      <div class="contact-avatar">${contact.name.charAt(0).toUpperCase()}</div>
+      <div class="contact-info">
+        <div class="contact-name">${contact.name}</div>
+        <div class="contact-id">${contact.fsoId}</div>
+      </div>
+      <div class="contact-actions">
+        <button class="action-btn call-btn" onclick="startCall('${contact.id}')" title="Ligar">📞</button>
+        <button class="action-btn msg-btn" onclick="startMessage('${contact.id}')" title="Mensagem">💬</button>
+        <button class="action-btn video-btn" onclick="startVideoCall('${contact.id}')" title="Videochamada">📹</button>
+      </div>
+    `;
+    contactsList.appendChild(contactElement);
+  });
+}
+
+function filterContacts() {
+  const searchTerm = document.getElementById('contacts-search').value.toLowerCase();
+  const contactItems = document.querySelectorAll('.contact-item');
+  
+  contactItems.forEach(item => {
+    const contactName = item.querySelector('.contact-name').textContent.toLowerCase();
+    const contactId = item.querySelector('.contact-id').textContent.toLowerCase();
+    const shouldShow = contactName.includes(searchTerm) || contactId.includes(searchTerm);
+    item.style.display = shouldShow ? 'flex' : 'none';
+  });
+}
+
+function showAddContactForm() {
+  closeInnerModal('modal-contacts');
+  setTimeout(() => {
+    const addModal = document.getElementById('modal-add-contact');
+    if (addModal) {
+      addModal.style.display = 'flex';
+      // Limpar campos
+      document.getElementById('contact-name').value = '';
+      document.getElementById('contact-id').value = '';
+    }
+  }, 300);
+}
+
+function saveContact() {
+  const name = document.getElementById('contact-name').value.trim();
+  const fsoId = document.getElementById('contact-id').value.trim();
+  
+  if (!name) {
+    alert('Por favor, insira um nome para o contato.');
+    return;
+  }
+
+  if (!fsoId) {
+    alert('Por favor, insira um FoneStarOne ID.');
+    return;
+  }
+  
+  const newContact = {
+    id: Date.now().toString(),
+    name,
+    fsoId: fsoId.toUpperCase()
+  };
+  
+  contacts.push(newContact);
+  saveContacts();
+  closeInnerModal('modal-add-contact');
+  
+  // Reabrir lista de contatos
+  setTimeout(() => {
+    openContactsModal();
+  }, 300);
+  
+  alert(`✅ Contato "${name}" salvo com sucesso!`);
+}
+
+function getContactById(contactId) {
+  return contacts.find(contact => contact.id === contactId);
+}
+
+function startCall(contactId) {
+  const contact = getContactById(contactId);
+  if (!contact) return;
+  
+  alert(`📞 Ligando para ${contact.name}...\nID: ${contact.fsoId}`);
+}
+
+function startMessage(contactId) {
+  const contact = getContactById(contactId);
+  if (!contact) return;
+  
+  alert(`💬 Iniciando conversa com ${contact.name}...\nID: ${contact.fsoId}`);
+  closeInnerModal('modal-contacts');
+  setTimeout(() => {
+    openMessagesModal();
+  }, 300);
+}
+
+function startVideoCall(contactId) {
+  const contact = getContactById(contactId);
+  if (!contact) return;
+  
+  alert(`📹 Iniciando videochamada com ${contact.name}...\nID: ${contact.fsoId}`);
+  closeInnerModal('modal-contacts');
+  setTimeout(() => {
+    openVideoCallModal();
+  }, 300);
+}
+
+function openContactsModal() {
+  const appGrid = document.getElementById('app-grid');
+  if (appGrid) appGrid.style.display = 'none';
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  const contactsModal = document.getElementById('modal-contacts');
+  if (contactsModal) {
+    contactsModal.style.display = 'flex';
+    loadContacts();
+  }
+}
+
+function openMessagesModal() {
+  const appGrid = document.getElementById('app-grid');
+  if (appGrid) appGrid.style.display = 'none';
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  const messagesModal = document.getElementById('modal-messages');
+  if (messagesModal) {
+    messagesModal.style.display = 'flex';
+  }
+}
+
+function openVideoCallModal() {
+  const appGrid = document.getElementById('app-grid');
+  if (appGrid) appGrid.style.display = 'none';
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  const videocallModal = document.getElementById('modal-videocall-pro');
+  if (videocallModal) {
+    videocallModal.style.display = 'flex';
+  }
+}
+
+// =============== SISTEMA DA REDE SOCIAL ===============
+let posts = JSON.parse(localStorage.getItem('fsoPosts')) || [];
+let currentUser = {
+  id: null,
+  name: null,
+  avatar: null
+};
+
+function openSocialModal() {
+  const appGrid = document.getElementById('app-grid');
+  if (appGrid) appGrid.style.display = 'none';
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  const socialModal = document.getElementById('modal-social');
+  if (socialModal) {
+    socialModal.style.display = 'flex';
+    loadSocialData();
+  }
+}
+
+function switchSocialTab(tabName) {
+  // Esconder todas as tabs
+  document.querySelectorAll('.social-tab-content').forEach(tab => {
+    tab.classList.remove('active');
+  });
+  
+  // Remover active de todas as tabs
+  document.querySelectorAll('.social-tab').forEach(tabBtn => {
+    tabBtn.classList.remove('active');
+  });
+  
+  // Mostrar tab selecionada
+  document.getElementById(`social-${tabName}`).classList.add('active');
+  
+  // Ativar botão da tab
+  event.target.classList.add('active');
+  
+  // Carregar dados específicos da tab
+  if (tabName === 'feed') {
+    loadFeed();
+  } else if (tabName === 'profile') {
+    loadUserProfile();
+  }
+}
+
+function loadSocialData() {
+  // Inicializar dados do usuário
+  currentUser.id = currentUserID;
+  currentUser.name = currentUserID || 'Usuário FSO';
+  currentUser.avatar = currentUserID ? currentUserID.charAt(0) : 'U';
+  
+  // Atualizar avatares
+  document.getElementById('social-user-avatar').textContent = currentUser.avatar;
+  document.getElementById('profile-user-avatar').textContent = currentUser.avatar;
+  document.getElementById('post-user-avatar').textContent = currentUser.avatar;
+  document.getElementById('profile-user-name').textContent = currentUser.name;
+  document.getElementById('post-user-name').textContent = currentUser.name;
+  
+  // Carregar posts iniciais se não existirem
+  if (posts.length === 0) {
+    posts = [
+      {
+        id: '1',
+        author: 'Suporte FSO',
+        authorId: 'FSO-SUPPORT',
+        authorAvatar: 'S',
+        content: 'Bem-vindo ao FSO Connect! 🎉 Conecte-se com outros usuários FoneStarOne e compartilhe suas experiências.',
+        time: 'há 5 minutos',
+        likes: 12,
+        comments: 3,
+        type: 'text'
+      },
+      {
+        id: '2',
+        author: 'Maria Silva',
+        authorId: 'MARIA456',
+        authorAvatar: 'M',
+        content: 'Acabei de fazer minha primeira videochamada no FoneStarOne! A qualidade é incrível! 📹',
+        time: 'há 1 hora',
+        likes: 8,
+        comments: 2,
+        type: 'text'
+      },
+      {
+        id: '3',
+        author: 'João Santos',
+        authorId: 'JOAO123',
+        authorAvatar: 'J',
+        content: 'Alguém já testou o novo app FSO Radio? As estações personalizadas são fantásticas! 📻',
+        time: 'há 2 horas',
+        likes: 15,
+        comments: 5,
+        type: 'text'
+      }
+    ];
+    savePosts();
+  }
+  
+  loadFeed();
+}
+
+function loadFeed() {
+  const postsContainer = document.getElementById('posts-container');
+  if (!postsContainer) return;
+  
+  postsContainer.innerHTML = '';
+  
+  posts.forEach(post => {
+    const postElement = document.createElement('div');
+    postElement.className = 'post';
+    postElement.innerHTML = `
+      <div class="post-header">
+        <div class="user-avatar-small">${post.authorAvatar}</div>
+        <div class="post-author-info">
+          <div class="post-author-name">${post.author}</div>
+          <div class="post-time">${post.time} • 🌍</div>
+        </div>
+      </div>
+      <div class="post-content">${post.content}</div>
+      ${post.image ? `<img src="${post.image}" class="post-image" alt="Post image">` : ''}
+      <div class="post-actions-bar">
+        <button class="post-action" onclick="likePost('${post.id}')">
+          👍 Curtir (${post.likes})
+        </button>
+        <button class="post-action" onclick="focusComment('${post.id}')">
+          💬 Comentar (${post.comments})
+        </button>
+        <button class="post-action" onclick="sharePost('${post.id}')">
+          🔁 Compartilhar
+        </button>
+      </div>
+    `;
+    postsContainer.appendChild(postElement);
+  });
+}
+
+function loadUserProfile() {
+  const userPostsContainer = document.getElementById('user-posts-container');
+  if (!userPostsContainer) return;
+  
+  const userPosts = posts.filter(post => post.authorId === currentUserID);
+  
+  userPostsContainer.innerHTML = userPosts.length === 0 ? 
+    '<div style="text-align: center; padding: 40px; color: #666;">Nenhuma publicação ainda</div>' : '';
+  
+  userPosts.forEach(post => {
+    const postElement = document.createElement('div');
+    postElement.className = 'post';
+    postElement.innerHTML = `
+      <div class="post-content">${post.content}</div>
+      <div class="post-time">${post.time}</div>
+      <div class="post-actions-bar">
+        <button class="post-action">👍 ${post.likes}</button>
+        <button class="post-action">💬 ${post.comments}</button>
+      </div>
+    `;
+    userPostsContainer.appendChild(postElement);
+  });
+}
+
+function openPostEditor() {
+  closeInnerModal('modal-social');
+  setTimeout(() => {
+    const postModal = document.getElementById('modal-create-post');
+    if (postModal) {
+      postModal.style.display = 'flex';
+      document.getElementById('post-content').value = '';
+      document.getElementById('post-preview').innerHTML = 'Nenhuma mídia selecionada';
+    }
+  }, 300);
+}
+
+function publishPost() {
+  const content = document.getElementById('post-content').value.trim();
+  
+  if (!content) {
+    alert('Digite algo para publicar!');
+    return;
+  }
+  
+  const newPost = {
+    id: Date.now().toString(),
+    author: currentUser.name,
+    authorId: currentUser.id,
+    authorAvatar: currentUser.avatar,
+    content: content,
+    time: 'Agora mesmo',
+    likes: 0,
+    comments: 0,
+    type: 'text'
+  };
+  
+  posts.unshift(newPost);
+  savePosts();
+  
+  closeInnerModal('modal-create-post');
+  setTimeout(() => {
+    openSocialModal();
+    switchSocialTab('feed');
+  }, 300);
+  
+  alert('✅ Publicação criada com sucesso!');
+}
+
+function likePost(postId) {
+  const post = posts.find(p => p.id === postId);
+  if (post) {
+    post.likes++;
+    savePosts();
+    loadFeed();
+  }
+}
+
+function focusComment(postId) {
+  const post = posts.find(p => p.id === postId);
+  if (post) {
+    const comment = prompt(`Comentar na publicação de ${post.author}:`);
+    if (comment) {
+      post.comments++;
+      savePosts();
+      loadFeed();
+      alert('💬 Comentário adicionado!');
+    }
+  }
+}
+
+function sharePost(postId) {
+  const post = posts.find(p => p.id === postId);
+  if (post) {
+    alert(`📤 Publicação de ${post.author} compartilhada no seu feed!`);
+  }
+}
+
+function savePosts() {
+  localStorage.setItem('fsoPosts', JSON.stringify(posts));
+}
+
+// Funções auxiliares para o editor de posts
+function addPhotoToPost() {
+  alert('📷 Funcionalidade de adicionar foto em desenvolvimento');
+}
+
+function addVideoToPost() {
+  alert('🎥 Funcionalidade de adicionar vídeo em desenvolvimento');
+}
+
+function addFeelingToPost() {
+  const feelings = ['😊 Feliz', '😢 Triste', '😮 Surpreso', '😠 Bravo', '❤️ Amor'];
+  const feeling = prompt(`Selecione um sentimento:\n${feelings.join('\n')}`);
+  if (feeling) {
+    document.getElementById('post-content').value += ` ${feeling}`;
+  }
+}
+
+function addLocationToPost() {
+  const location = prompt('Adicionar localização:');
+  if (location) {
+    document.getElementById('post-content').value += ` 📍 ${location}`;
+  }
+}
+
+// =============== PLAYER DE RÁDIO UNIVERSAL ===============
+let radioAudio = null;
+let isRadioPlaying = false;
+let isRadioMuted = false;
+
+function openRadioModal() {
+  const appGrid = document.getElementById('app-grid');
+  if (appGrid) appGrid.style.display = 'none';
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  const radioModal = document.getElementById('modal-radio');
+  if (radioModal) {
+    radioModal.style.display = 'flex';
+    loadRadioFavorites();
+  }
+}
+
+function validateAndEnablePlay() {
+  const urlInput = document.getElementById('radio-url-input');
+  const playBtn = document.getElementById('radio-play-btn');
+  const muteBtn = document.getElementById('radio-mute-btn');
+  const volumeSlider = document.getElementById('radio-volume');
+  const statusEl = document.getElementById('radio-status');
+
+  const url = urlInput.value.trim();
+  const isValid = url.startsWith('https://') && (url.endsWith('.mp3') || url.endsWith('.aac') || url.includes('.stream') || url.includes('listen'));
+
+  if (isValid) {
+    playBtn.disabled = false;
+    playBtn.style.cursor = 'pointer';
+    playBtn.style.opacity = '1';
+    muteBtn.disabled = false;
+    muteBtn.style.cursor = 'pointer';
+    muteBtn.style.color = '#ccc';
+    volumeSlider.disabled = false;
+    volumeSlider.style.opacity = '1';
+    statusEl.textContent = 'Pronto para tocar';
+    statusEl.style.color = '#00ff7f';
+    document.getElementById('radio-url-display').textContent = url;
+  } else {
+    playBtn.disabled = true;
+    playBtn.style.cursor = 'not-allowed';
+    playBtn.style.opacity = '0.6';
+    muteBtn.disabled = true;
+    muteBtn.style.cursor = 'not-allowed';
+    muteBtn.style.color = '#888';
+    volumeSlider.disabled = true;
+    volumeSlider.style.opacity = '0.5';
+    statusEl.textContent = 'URL inválida (use HTTPS + .mp3/.aac)';
+    statusEl.style.color = '#ff4500';
+    document.getElementById('radio-url-display').textContent = '';
+  }
+}
+
+function toggleRadio() {
+  const url = document.getElementById('radio-url-input').value.trim();
+  const playBtn = document.getElementById('radio-play-btn');
+  const statusEl = document.getElementById('radio-status');
+
+  if (!url || !url.startsWith('https://')) {
+    statusEl.textContent = 'Insira uma URL HTTPS válida';
+    statusEl.style.color = '#ff4500';
+    return;
+  }
+
+  if (isRadioPlaying) {
+    radioAudio.pause();
+    playBtn.innerHTML = '▶';
+    statusEl.textContent = 'Parado';
+    statusEl.style.color = '#ff4500';
+    isRadioPlaying = false;
+  } else {
+    try {
+      if (!radioAudio) {
+        radioAudio = new Audio();
+        radioAudio.preload = 'none';
+        radioAudio.volume = parseFloat(document.getElementById('radio-volume').value);
+        document.getElementById('radio-volume').oninput = () => {
+          if (radioAudio) {
+            radioAudio.volume = parseFloat(document.getElementById('radio-volume').value);
+            isRadioMuted = radioAudio.volume === 0;
+            updateMuteButton();
+          }
+        };
+      }
+
+      radioAudio.src = url;
+      radioAudio.play()
+        .then(() => {
+          playBtn.innerHTML = '⏸';
+          statusEl.textContent = '📻 AO VIVO';
+          statusEl.style.color = '#00ff7f';
+          isRadioPlaying = true;
+        })
+        .catch(err => {
+          console.error('Erro no rádio:', err);
+          statusEl.textContent = '❌ Falha na conexão ou stream incompatível';
+          statusEl.style.color = '#ff4500';
+          playBtn.innerHTML = '▶';
+        });
+
+      radioAudio.onerror = () => {
+        statusEl.textContent = '⚠️ Estação offline ou bloqueada';
+        statusEl.style.color = '#ff8c00';
+        playBtn.innerHTML = '▶';
+        isRadioPlaying = false;
+        radioAudio = null;
+      };
+    } catch (e) {
+      statusEl.textContent = '❌ Erro ao carregar stream';
+      statusEl.style.color = '#ff4500';
+    }
+  }
+}
+
+function toggleRadioMute() {
+  if (!radioAudio) return;
+  isRadioMuted = !isRadioMuted;
+  radioAudio.volume = isRadioMuted ? 0 : parseFloat(document.getElementById('radio-volume').value);
+  updateMuteButton();
+}
+
+function updateMuteButton() {
+  const muteBtn = document.getElementById('radio-mute-btn');
+  muteBtn.textContent = isRadioMuted ? '🔇' : '🔊';
+}
+
+function stopRadioIfPlaying() {
+  if (isRadioPlaying && radioAudio) {
+    radioAudio.pause();
+    radioAudio = null;
+    isRadioPlaying = false;
+    const playBtn = document.getElementById('radio-play-btn');
+    playBtn.innerHTML = '▶';
+    document.getElementById('radio-status').textContent = 'Aguardando URL válida';
+    document.getElementById('radio-status').style.color = '#ff4500';
+  }
+}
+
+function useExampleRadio() {
+  document.getElementById('radio-url-input').value = 'https://stream-01.br.cdn.eurostreaming.com/radiojovempanfm.mp3';
+  validateAndEnablePlay();
+}
+
+function saveRadioFavorite() {
+  const url = document.getElementById('radio-url-input').value.trim();
+  const name = prompt("Nome da estação de rádio:", "Minha Rádio");
+  if (url && name) {
+    const favorites = JSON.parse(localStorage.getItem('fsoRadioFavorites') || '[]');
+    favorites.push({ name, url });
+    localStorage.setItem('fsoRadioFavorites', JSON.stringify(favorites));
+    alert('✅ Estação salva nos favoritos!');
+    loadRadioFavorites();
+  }
+}
+
+function loadRadioFavorites() {
+  const favorites = JSON.parse(localStorage.getItem('fsoRadioFavorites') || '[]');
+  const container = document.getElementById('radio-favorites-list');
+  if (!container) return;
+
+  container.innerHTML = favorites.length ? '<div style="font-weight:bold; margin:10px 0 5px; color:#1e90ff;">Favoritos:</div>' : '';
+  favorites.forEach((fav, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'padding:6px; background:#1a1a2e; margin:4px 0; border-radius:4px; cursor:pointer; font-size:12px; color:#eee;';
+    div.textContent = fav.name;
+    div.onclick = () => {
+      document.getElementById('radio-url-input').value = fav.url;
+      validateAndEnablePlay();
+    };
+    container.appendChild(div);
+  });
+}
+
+// =============== PLAYER DE TV POR IPTV ===============
+let currentVideo = null;
+
+function openTvModal() {
+  const appGrid = document.getElementById('app-grid');
+  if (appGrid) appGrid.style.display = 'none';
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  const tvModal = document.getElementById('modal-tv');
+  if (tvModal) {
+    tvModal.style.display = 'flex';
+    loadTvFavorites();
+  }
+}
+
+function switchTvTab(tab) {
+  const urlTab = document.getElementById('tv-url-tab');
+  const playlistTab = document.getElementById('tv-playlist-tab');
+  const btnUrl = document.getElementById('tab-url');
+  const btnPlaylist = document.getElementById('tab-playlist');
+
+  if (tab === 'url') {
+    urlTab.style.display = 'block';
+    playlistTab.style.display = 'none';
+    btnUrl.style.background = '#1e90ff';
+    btnUrl.style.color = 'white';
+    btnPlaylist.style.background = '#333';
+    btnPlaylist.style.color = '#aaa';
+  } else {
+    urlTab.style.display = 'none';
+    playlistTab.style.display = 'block';
+    btnUrl.style.background = '#333';
+    btnUrl.style.color = '#aaa';
+    btnPlaylist.style.background = '#1e90ff';
+    btnPlaylist.style.color = 'white';
+  }
+}
+
+function playTvStream() {
+  const url = document.getElementById('tv-url-input').value.trim();
+  const video = document.getElementById('tv-video');
+  const placeholder = document.getElementById('tv-placeholder');
+  const statusEl = document.getElementById('tv-status');
+
+  if (!url || !url.startsWith('https://')) {
+    statusEl.textContent = '⚠️ Insira uma URL HTTPS válida (.m3u8)';
+    return;
+  }
+
+  try {
+    video.src = url;
+    video.style.display = 'block';
+    placeholder.style.display = 'none';
+    statusEl.textContent = 'Carregando...';
+    statusEl.style.color = '#00ff7f';
+
+    video.onplay = () => {
+      statusEl.textContent = '📺 Transmitindo ao vivo';
+      statusEl.style.color = '#00ff7f';
+    };
+
+    video.onerror = () => {
+      statusEl.textContent = '❌ Falha ao carregar o stream (CORS, formato ou URL inválida)';
+      video.style.display = 'none';
+      placeholder.style.display = 'flex';
+    };
+  } catch (e) {
+    statusEl.textContent = '❌ Erro ao iniciar stream';
+    console.error(e);
+  }
+}
+
+function loadPlaylist() {
+  const playlistUrl = document.getElementById('tv-playlist-input').value.trim();
+  const channelsDiv = document.getElementById('playlist-channels');
+  const statusEl = document.getElementById('tv-status');
+
+  if (!playlistUrl || !playlistUrl.startsWith('https://')) {
+    statusEl.textContent = '⚠️ Insira uma URL HTTPS de playlist (.m3u)';
+    return;
+  }
+
+  statusEl.textContent = 'Carregando canais...';
+  channelsDiv.innerHTML = '';
+  channelsDiv.style.display = 'none';
+
+  fetch(playlistUrl)
+    .then(response => {
+      if (!response.ok) throw new Error('Playlist não encontrada');
+      return response.text();
+    })
+    .then(data => {
+      const lines = data.split('\n');
+      let channels = [];
+      let currentName = '';
+      let currentUrl = '';
+
+      for (let line of lines) {
+        line = line.trim();
+        if (line.startsWith('#EXTINF:')) {
+          const nameMatch = line.match(/,(.*)$/);
+          currentName = nameMatch ? nameMatch[1] : 'Canal sem nome';
+        } else if (line && !line.startsWith('#') && line.endsWith('.m3u8')) {
+          currentUrl = line;
+          if (currentName && currentUrl) {
+            channels.push({ name: currentName, url: currentUrl });
+            currentName = '';
+            currentUrl = '';
+          }
+        }
+      }
+
+      if (channels.length === 0) {
+        statusEl.textContent = '⚠️ Nenhum canal .m3u8 encontrado na playlist';
+        return;
+      }
+
+      channelsDiv.innerHTML = '<div style="font-weight:bold; color:#1e90ff; margin-bottom:8px;">Canais Disponíveis:</div>';
+      channels.forEach(channel => {
+        const btn = document.createElement('div');
+        btn.style.cssText = 'padding: 8px; background: #1a1a2e; margin: 4px 0; border-radius: 5px; cursor: pointer; font-size: 13px; color: #eee;';
+        btn.textContent = channel.name;
+        btn.onclick = () => {
+          document.getElementById('tv-url-input').value = channel.url;
+          playTvStream();
+          switchTvTab('url');
+        };
+        channelsDiv.appendChild(btn);
+      });
+
+      channelsDiv.style.display = 'block';
+      statusEl.textContent = `✅ ${channels.length} canal(is) carregado(s)`;
+      statusEl.style.color = '#00ff7f';
+    })
+    .catch(err => {
+      console.error('Erro ao carregar playlist:', err);
+      statusEl.textContent = '❌ Falha ao carregar playlist (CORS ou URL inválida)';
+    });
+}
+
+function stopTvIfPlaying() {
+  const video = document.getElementById('tv-video');
+  if (video) {
+    video.pause();
+    video.src = '';
+  }
+}
+
+function useExampleTv() {
+  document.getElementById('tv-url-input').value = 'https://nasa-i.akamaihd.net/hls/live/2535655/nasa-tv-public/master.m3u8';
+  playTvStream();
+}
+
+function toggleTvFullscreen() {
+  const video = document.getElementById('tv-video');
+  if (!video) return;
+
+  if (video.requestFullscreen) video.requestFullscreen();
+  else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+  else if (video.msRequestFullscreen) video.msRequestFullscreen();
+}
+
+function saveTvFavorite() {
+  const url = document.getElementById('tv-url-input').value.trim();
+  const name = prompt("Nome do canal:", "Meu Canal");
+  if (url && name) {
+    const favorites = JSON.parse(localStorage.getItem('fsoTvFavorites') || '[]');
+    favorites.push({ name, url });
+    localStorage.setItem('fsoTvFavorites', JSON.stringify(favorites));
+    alert('✅ Canal salvo nos favoritos!');
+    loadTvFavorites();
+  }
+}
+
+function loadTvFavorites() {
+  const favorites = JSON.parse(localStorage.getItem('fsoTvFavorites') || '[]');
+  const container = document.getElementById('tv-favorites-list');
+  if (!container) return;
+
+  container.innerHTML = favorites.length ? '<div style="font-weight:bold; margin:10px 0 5px; color:#1e90ff;">Favoritos:</div>' : '';
+  favorites.forEach((fav, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'padding:6px; background:#1a1a2e; margin:4px 0; border-radius:4px; cursor:pointer; font-size:12px; color:#eee;';
+    div.textContent = fav.name;
+    div.onclick = () => {
+      document.getElementById('tv-url-input').value = fav.url;
+      playTvStream();
+    };
+    container.appendChild(div);
+  });
+}
+
+// =============== VIDEOCHAMADA WHATSAPP ===============
+function openFullscreenCamera() {
+  // Fechar todos os modais primeiro
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  
+  // Abrir câmera em tela cheia estilo WhatsApp
+  const camera = document.getElementById('fullscreen-camera');
+  camera.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  
+  // Simular preview da câmera
+  const preview = camera.querySelector('.camera-preview');
+  preview.innerHTML = `
+    <div style="text-align: center; color: white;">
+      <div style="font-size: 24px; margin-bottom: 10px;">📹</div>
+      <div>VIDEOCHAMADA EM ANDAMENTO</div>
+      <div style="font-size: 12px; margin-top: 10px; opacity: 0.7;">00:05</div>
+      <div style="position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.7); padding: 10px; border-radius: 10px; font-size: 12px;">
+        <div>👤 Você</div>
+        <div style="font-size: 10px; opacity: 0.7;">${currentUserID}</div>
+      </div>
+    </div>
+  `;
+}
+
+function closeFullscreenCamera() {
+  document.getElementById('fullscreen-camera').style.display = 'none';
+  document.body.style.overflow = '';
+  // Voltar para a tela de videochamada
+  openVideoCallModal();
+}
+
+function takeVideoCallPhoto() {
+  alert("📸 Foto da videochamada capturada e salva na galeria!");
+}
+
+function switchCamera() {
+  alert("🔄 Alternando entre câmera frontal e traseira...");
+}
+
+// =============== NAVEGAÇÃO ANÔNIMA ===============
+function loadBrowser() {
+  const url = document.getElementById('browser-url').value;
+  const frame = document.getElementById('browser-frame');
+  
+  if (!url) return;
+  
+  // Adicionar https:// se não tiver
+  let fullUrl = url;
+  if (!url.startsWith('http://') && !url.startsWith('https://')) {
+    fullUrl = 'https://' + url;
+    document.getElementById('browser-url').value = fullUrl;
+  }
+  
+  try {
+    frame.src = fullUrl;
+  } catch (e) {
+    alert('Erro ao carregar a página: ' + e.message);
+  }
+}
+
+function openWebAccess() {
+  const appGrid = document.getElementById('app-grid');
+  if (appGrid) appGrid.style.display = 'none';
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  const webModal = document.getElementById('modal-web-access');
+  if (webModal) {
+    webModal.style.display = 'flex';
+    // Carregar Google por padrão
+    document.getElementById('browser-url').value = 'https://www.google.com';
+    document.getElementById('browser-frame').src = 'https://www.google.com';
+  }
+}
+
+// =============== BOTÃO VISUALIZAR FUNCIONAL ===============
+function openPhone(model) {
+  console.log(`Abrindo celular modelo: ${model}`);
+  
+  const modalCell = document.getElementById('modal-cell');
+  const phoneElement = document.getElementById('phone');
+  
+  if (!modalCell || !phoneElement) {
+    console.error('Elementos do celular não encontrados');
+    alert('Erro: Não foi possível carregar o celular virtual.');
+    return;
+  }
+  
+  // Remover classes anteriores
+  phoneElement.classList.remove('zenith-phone', 'apex-phone', 'corporate-phone');
+  
+  // Adicionar classe correspondente ao modelo
+  if (model === 'Zenith') {
+    phoneElement.classList.add('zenith-phone');
+  } else if (model === 'Apex') {
+    phoneElement.classList.add('apex-phone');
+  } else if (model === 'Corporate') {
+    phoneElement.classList.add('corporate-phone');
+  }
+  
+  currentPhoneModel = model;
+  
+  // Gerar ID único para o usuário
+  currentUserID = 'FSO' + Math.random().toString(36).substr(2, 6).toUpperCase();
+  
+  // Atualizar IDs em todos os lugares
+  const idElements = [
+    'main-user-id', 
+    'videocall-user-id', 
+    'meeting-user-id'
+  ];
+  
+  idElements.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = currentUserID;
+    }
+  });
+  
+  // Mostrar o modal
+  modalCell.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  
+  // Inicializar apps e contatos
+  goToHome();
+  initializeApps();
+  initializeContacts();
+  
+  console.log(`Celular ${model} aberto com ID: ${currentUserID}`);
+}
+
+function closePhone() {
+  console.log('Fechando celular virtual');
+  
+  const modalCell = document.getElementById('modal-cell');
+  if (modalCell) {
+    modalCell.style.display = 'none';
+    document.body.style.overflow = '';
+    document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  }
+}
+
+function goToHome() {
+  document.querySelectorAll('.modal').forEach(modal => { 
+    modal.style.display = 'none'; 
+  });
+  const appGrid = document.getElementById('app-grid');
+  if (appGrid) appGrid.style.display = 'grid';
+}
+
+function closeInnerModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) { 
+    modal.style.display = 'none'; 
+    goToHome(); 
+  }
+}
+
+function simulateChat() {
+  const input = document.getElementById('chat-input');
+  const messagesContainer = document.getElementById('chat-messages');
+  if (!input || !messagesContainer) return;
+  
+  const text = input.value.trim();
+  if (text === "") return;
+
+  const sentBubble = document.createElement('div');
+  sentBubble.classList.add('chat-bubble', 'chat-sent');
+  sentBubble.textContent = text;
+  messagesContainer.appendChild(sentBubble);
+  input.value = '';
+  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+  setTimeout(() => {
+    const receivedBubble = document.createElement('div');
+    receivedBubble.classList.add('chat-bubble', 'chat-received');
+    let response = "Mensagem recebida! Em breve responderei.";
+    if (text.toLowerCase().includes("oi") || text.toLowerCase().includes("olá")) {
+      response = "Olá! Como posso ajudar?";
+    } else if (text.toLowerCase().includes("como")) {
+      response = "Estou aqui para ajudar com o FoneStarOne!";
+    }
+    receivedBubble.textContent = response;
+    messagesContainer.appendChild(receivedBubble);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }, 1000);
+}
+
+// =============== INICIALIZAÇÃO DOS APPS ===============
+function initializeApps() {
+  console.log('Inicializando apps...');
+  
+  document.querySelectorAll('.app').forEach(app => {
+    const appKey = app.dataset.app;
+    
+    app.onclick = () => { 
+      console.log(`Clicou no app: ${appKey}`);
+      
+      if (appKey === 'messages') {
+        openMessagesModal();
+        return;
+      }
+      else if (appKey === 'directory') {
+        openContactsModal();
+        return;
+      }
+      else if (appKey === 'videocall-pro') {
+        openVideoCallModal();
+        return;
+      }
+      else if (appKey === 'web-access') {
+        openWebAccess();
+        return;
+      }
+      else if (appKey === 'social') {
+        openSocialModal();
+        return;
+      }
+      else if (appKey === 'meeting-corp') {
+        if (currentPhoneModel !== 'Corporate') {
+          alert('Recurso indisponível. O app Meeting Corp é exclusivo do modelo Corporate.');
+          return;
+        }
+        const appGrid = document.getElementById('app-grid');
+        if (appGrid) appGrid.style.display = 'none'; 
+        document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+        const meetingModal = document.getElementById('modal-meeting-corp');
+        if (meetingModal) meetingModal.style.display = 'flex';
+      }
+      else if (appKey === 'radio') {
+        openRadioModal();
+        return;
+      }
+      else if (appKey === 'tv-access') {
+        openTvModal();
+        return;
+      }
+      else if (appKey === 'capture') {
+        alert('📷 Image Capture - Câmera ativada!');
+        return;
+      }
+      else if (appKey === 'call') {
+        alert(`📞 Voice Connect - Seu ID: ${currentUserID}`);
+        return;
+      }
+      else if (appKey === 'storage') {
+        alert('🗄️ Storage Cloud - 5GB disponíveis');
+        return;
+      }
+      else if (appKey === 'fso-store') {
+        alert('🛒 FSO Marketplace - Loja virtual');
+        return;
+      }
+      else if (appKey === 'reports') {
+        alert('📰 Global Reports - Relatórios disponíveis');
+        return;
+      }
+      else if (appKey === 'support-ai') {
+        alert('💡 Support AI - Assistente virtual ativado');
+        return;
+      }
+      else if (appKey === 'libras') {
+        alert('🙌 Libras Access - Tradutor de LIBRAS ativo');
+        return;
+      }
+      else if (appKey === 'config') {
+        alert('⚙️ System Settings - Configurações do sistema');
+        return;
+      }
+      else {
+        alert(`Abrindo ${appKey}...`);
+      }
+    };
+  });
+}
+
+// =============== SISTEMA ADMIN ===============
+function startAdminTimer() {
+  if (adminPressTimer) clearTimeout(adminPressTimer);
+  adminPressTimer = setTimeout(openAdminPanel, 5000); 
+}
+
+function resetAdminTimer() {
+  if (adminPressTimer) {
+    clearTimeout(adminPressTimer);
+    adminPressTimer = null;
+  }
+  
+  const adminPanel = document.getElementById('admin-panel');
+  if (adminPanel && adminPanel.style.display === 'flex') {
+    adminPanel.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+}
+
+function openAdminPanel() {
+  document.getElementById('admin-panel').style.display = 'flex'; 
+  document.body.style.overflow = 'hidden';
+  document.getElementById('admin-email').value = ADMIN_EMAIL;
+  document.getElementById('admin-password').value = ADMIN_PASSWORD;
+}
+
+function checkAdminLogin() {
+  const email = document.getElementById('admin-email').value;
+  const password = document.getElementById('admin-password').value;
+  const adminPanel = document.getElementById('admin-panel');
+
+  if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+    adminPanel.style.display = 'none';
+    document.body.style.overflow = '';
+    alert('✅ Acesso de Administrador concedido.\nBem-vindo ao Painel de Simulação Avançada.');
+  } else {
+    alert('❌ Credenciais inválidas.');
+  }
+}
+
+// =============== RELÓGIO ===============
+function updateTime() {
+  const timeElement = document.getElementById('time');
+  if (timeElement) {
+    const now = new Date();
+    timeElement.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+}
+
+setInterval(updateTime, 1000);
+updateTime();
+
+// =============== INICIALIZAÇÃO DO SISTEMA ===============
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('🚀 FoneStarOne System initialized');
+  updateTime();
+  
+  // Adicionar evento de tecla ESC para fechar o celular
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      if (document.getElementById('modal-cell').style.display === 'flex') {
+        closePhone();
+      }
+    }
+  });
+  
+  // Inicializar validação do rádio
+  const radioInput = document.getElementById('radio-url-input');
+  if (radioInput) {
+    radioInput.addEventListener('input', validateAndEnablePlay);
+  }
+});
+
+// Função da câmera (placeholder)
+function openCameraModal() {
+  alert('📷 Câmera frontal ativada!');
+}
+</script>
+
+</body>
+</html>
